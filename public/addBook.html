@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<title>Add Book - ADBU Books</title>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="List a book for sale or exchange on ADBU Books" />
+
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+    <a href="/" class="logo">
+      <img src="images/logo1.png" alt="ADBU Books Logo" style="height: 40px; width: auto;">
+      <h1>ADBU Books</h1>
+    </a>
+    <nav>
+      <a href="/" data-nav="home">Home</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/addBook" class="active">Add Book</a>
+      <a href="/api/auth/logout" id="logoutLink">Logout</a>
+      <button onclick="toggleTheme()" aria-label="Toggle theme" class="theme-toggle">
+        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="add-book-main">
+  <div class="container">
+    <div class="add-book-header" data-aos="fade-up">
+      <h1>List a Book</h1>
+      <p>Share your academic materials with fellow ADBU students</p>
+    </div>
+
+    <div class="add-book-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="error-message" id="errorMessage"></div>
+      <div class="success-message" id="successMessage"></div>
+
+      <form id="addBookForm" class="add-book-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="title">Book Title *</label>
+            <input 
+              type="text" 
+              id="title" 
+              name="title" 
+              placeholder="e.g., Introduction to Algorithms" 
+              required 
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="author">Author *</label>
+            <input 
+              type="text" 
+              id="author" 
+              name="author" 
+              placeholder="e.g., Thomas H. Cormen" 
+              required 
+            >
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="isbn">ISBN (Optional)</label>
+            <input 
+              type="text" 
+              id="isbn" 
+              name="isbn" 
+              placeholder="e.g., 978-0262033848" 
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject *</label>
+            <select id="subject" name="subject" required>
+              <option value="">Select a subject</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Biology">Biology</option>
+              <option value="Economics">Economics</option>
+              <option value="Management">Management</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Literature">Literature</option>
+              <option value="Law">Law</option>
+              <option value="Medicine">Medicine</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="condition">Condition *</label>
+            <select id="condition" name="condition" required>
+              <option value="">Select condition</option>
+              <option value="Like New">Like New - Almost new, no visible wear</option>
+              <option value="Good">Good - Minor wear, all pages intact</option>
+              <option value="Fair">Fair - Visible wear, some markings</option>
+              <option value="Poor">Poor - Heavy wear, still usable</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="listingType">Listing Type *</label>
+            <select id="listingType" name="listingType" required>
+              <option value="">Select listing type</option>
+              <option value="sell">For Sale</option>
+              <option value="exchange">For Exchange</option>
+              <option value="both">Both - Open to sell or exchange</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" id="priceGroup">
+          <label for="price">Price (₹) *</label>
+          <input 
+            type="number" 
+            id="price" 
+            name="price" 
+            placeholder="e.g., 500" 
+            min="0" 
+            step="1"
+          >
+          <small class="form-hint">Enter 0 for free items</small>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description *</label>
+          <textarea 
+            id="description" 
+            name="description" 
+            placeholder="Describe the book's condition, included materials, and any other relevant details..." 
+            rows="4" 
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Book Image (Optional)</label>
+          <div class="file-upload-wrapper">
+            <input 
+              type="file" 
+              id="image" 
+              name="image" 
+              accept="image/*"
+            >
+            <div class="file-upload-text">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>Click to upload or drag and drop</span>
+              <small>PNG, JPG, GIF up to 5MB</small>
+            </div>
+          </div>
+          <div id="imagePreview" class="image-preview"></div>
+        </div>
+
+        <div class="form-actions">
+          <a href="/dashboard" class="btn-secondary">Cancel</a>
+          <button type="submit" class="btn-primary" id="submitBtn">
+            <span class="btn-text">List Book</span>
+            <span class="spinner" style="display: none;"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <img src="images/logo1.png" alt="ADBU Books Logo" style="height: 32px; width: auto;">
+          <span>ADBU Books</span>
+        </div>
+        <p>A peer-to-peer book exchange platform for Assam Don Bosco University students.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/addBook">Add Book</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>support@adbubooks.ac.in</p>
+        <p>Assam Don Bosco University</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 ADBU Books. An Assam Don Bosco University academic materials exchange platform.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/theme.js"></script>
+
+<script>
+// Check session
+async function checkSession() {
+  try {
+    const response = await fetch("/api/session")
+    const data = await response.json()
+    
+    if (!data.isLoggedIn) {
+      window.location.href = "/login"
+      return
+    }
+    
+  } catch (err) {
+    console.error("Session check error:", err)
+    window.location.href = "/login"
+  }
+}
+
+// Show/hide price based on listing type
+document.getElementById('listingType').addEventListener('change', function() {
+  const priceGroup = document.getElementById('priceGroup')
+  const priceInput = document.getElementById('price')
+  
+  if (this.value === 'exchange') {
+    priceGroup.style.display = 'none'
+    priceInput.removeAttribute('required')
+  } else {
+    priceGroup.style.display = 'block'
+    priceInput.setAttribute('required', 'required')
+  }
+})
+
+// Image preview
+document.getElementById('image').addEventListener('change', function(e) {
+  const file = e.target.files[0]
+  const preview = document.getElementById('imagePreview')
+  
+  if (file) {
+    const reader = new FileReader()
+    reader.onload = function(e) {
+      preview.innerHTML = `<img src="${e.target.result}" alt="Preview">`
+    }
+    reader.readAsDataURL(file)
+  } else {
+    preview.innerHTML = ''
+  }
+})
+
+// Form submission
+document.getElementById('addBookForm').addEventListener('submit', async (e) => {
+  e.preventDefault()
+  
+  const formData = new FormData()
+  formData.append('title', document.getElementById('title').value)
+  formData.append('author', document.getElementById('author').value)
+  formData.append('isbn', document.getElementById('isbn').value)
+  formData.append('subject', document.getElementById('subject').value)
+  formData.append('condition', document.getElementById('condition').value)
+  formData.append('listingType', document.getElementById('listingType').value)
+  formData.append('price', document.getElementById('price').value || '0')
+  formData.append('description', document.getElementById('description').value)
+  
+  const imageFile = document.getElementById('image').files[0]
+  if (imageFile) {
+    formData.append('image', imageFile)
+  }
+  
+  const submitBtn = document.getElementById('submitBtn')
+  const errorMessage = document.getElementById('errorMessage')
+  const successMessage = document.getElementById('successMessage')
+  
+  // Reset messages
+  errorMessage.style.display = 'none'
+  successMessage.style.display = 'none'
+  
+  // Show loading
+  submitBtn.disabled = true
+  submitBtn.querySelector('.btn-text').textContent = 'Listing book...'
+  submitBtn.querySelector('.spinner').style.display = 'inline-block'
+  
+  try {
+    const response = await fetch('/api/books', {
+      method: 'POST',
+      body: formData
+    })
+    
+    const data = await response.json()
+    
+    if (response.ok) {
+      successMessage.textContent = 'Book listed successfully! Redirecting to dashboard...'
+      successMessage.style.display = 'block'
+      
+      // Redirect to dashboard
+      setTimeout(() => {
+        window.location.href = '/dashboard'
+      }, 1500)
+    } else {
+      errorMessage.textContent = data.message || 'Failed to list book. Please try again.'
+      errorMessage.style.display = 'block'
+    }
+  } catch (error) {
+    errorMessage.textContent = 'An error occurred. Please try again.'
+    errorMessage.style.display = 'block'
+    console.error('Error:', error)
+  } finally {
+    submitBtn.disabled = false
+    submitBtn.querySelector('.btn-text').textContent = 'List Book'
+    submitBtn.querySelector('.spinner').style.display = 'none'
+  }
+})
+
+// Handle logout
+document.getElementById('logoutLink').addEventListener('click', async (e) => {
+  e.preventDefault()
+  try {
+    await fetch("/api/auth/logout", { method: "GET" })
+    localStorage.removeItem("userId")
+    window.location.href = "/index.html"
+  } catch (err) {
+    console.error(err)
+  }
+})
+
+// Initialize
+checkSession()
+</script>
+
+<style>
+/* Add Book Page Specific Styles */
+.add-book-main {
+  padding: 2rem 0;
+  min-height: calc(100vh - 200px);
+}
+
+.add-book-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.add-book-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.add-book-header p {
+  color: var(--text-muted);
+}
+
+.add-book-card {
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border-radius: var(--radius-2xl);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border-color);
+}
+
+.add-book-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-hint {
+  display: block;
+  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+/* File Upload */
+.file-upload-wrapper {
+  position: relative;
+}
+
+.file-upload-wrapper input[type="file"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-upload-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  transition: all var(--transition-fast);
+}
+
+.file-upload-wrapper:hover .file-upload-text {
+  border-color: var(--primary-500);
+  background: var(--primary-50);
+}
+
+[data-theme="dark"] .file-upload-wrapper:hover .file-upload-text {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.file-upload-text svg {
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.file-upload-text span {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.file-upload-text small {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  margin-top: 0.25rem;
+}
+
+.image-preview {
+  margin-top: 1rem;
+}
+
+.image-preview img {
+  max-width: 200px;
+  max-height: 200px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-mid));
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary-500);
+  color: var(--primary-600);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .add-book-card {
+    padding: 1.5rem;
+  }
+  
+  .add-book-form .form-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+  
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+  }
+}
+</style>
+
+</body>
+
+</html>
+

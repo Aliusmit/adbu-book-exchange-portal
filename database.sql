@@ -1,0 +1,8 @@
+-- create database and tables using MYSQL
+CREATE DATABASE IF NOT EXISTS adbubooks;
+
+USE adbubooks;
+
+CREATE TABLE IF NOT EXISTS users (  id INT AUTO_INCREMENT PRIMARY KEY,  name VARCHAR(255) NOT NULL,  email VARCHAR(255) NOT NULL UNIQUE,  password VARCHAR(255) NOT NULL,  phone VARCHAR(20) DEFAULT '',  university VARCHAR(255) DEFAULT 'Assam Don Bosco University',  university_id VARCHAR(50) DEFAULT '',  role ENUM('student', 'faculty', 'admin') DEFAULT 'student',  is_verified BOOLEAN DEFAULT FALSE,  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,  INDEX idx_email (email),  INDEX idx_university (university));
+
+CREATE TABLE IF NOT EXISTS books (  id INT AUTO_INCREMENT PRIMARY KEY,  title VARCHAR(255) NOT NULL,  author VARCHAR(255) NOT NULL,  isbn VARCHAR(20) DEFAULT '',  subject VARCHAR(100) NOT NULL DEFAULT 'Other',  `condition` ENUM('Like New', 'Good', 'Fair', 'Poor') DEFAULT 'Good',  price DECIMAL(10, 2) NOT NULL DEFAULT 0,  listing_type ENUM('sell', 'exchange', 'both') DEFAULT 'sell',  description TEXT,  image VARCHAR(255) DEFAULT '',  user_id INT NOT NULL,  type ENUM('sell', 'exchange') DEFAULT 'sell',  phone VARCHAR(20) DEFAULT '',  status ENUM('available', 'sold', 'exchanged', 'removed') DEFAULT 'available',  views INT DEFAULT 0,  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,  INDEX idx_user_id (user_id),  INDEX idx_subject (subject),  INDEX idx_status (status),  INDEX idx_created_at (created_at));

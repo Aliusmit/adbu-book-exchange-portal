@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<title>ADBU Books - Assam Don Bosco University Book Exchange</title>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ADBU Books - A peer-to-peer book exchange platform for students to buy, sell, or exchange academic materials including textbooks, study guides, and notes." />
+<meta name="keywords" content="book exchange, textbooks, academic materials, student marketplace, buy books, sell books, study guides, notes, rupee" />
+<meta name="author" content="ADBU Books" />
+<meta name="theme-color" content="#4F46E5" />
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+    <a href="/" class="logo">
+      <img src="images/logo1.png" alt="ADBU Books Logo" class="logo-img" style="height: 40px; width: auto;">
+      <h1>ADBU Books</h1>
+    </a>
+    <nav>
+      <a href="/" data-nav="home">Home</a>
+      <a href="/login" id="loginLink" data-aos="fade-left" data-aos-delay="100">Login</a>
+      <a href="/register" id="registerLink" data-aos="fade-left" data-aos-delay="200">Register</a>
+      <a href="/dashboard" id="dashboardLink" data-aos="fade-left" data-aos-delay="150" style="display:none;">Dashboard</a>
+      <a href="/addBook" id="addBookLink" data-aos="fade-left" data-aos-delay="160" style="display:none;">Add Book</a>
+      <a href="/api/auth/logout" id="logoutLink" data-aos="fade-left" data-aos-delay="300" style="display:none;">Logout</a>
+      <button onclick="toggleTheme()" aria-label="Toggle theme" data-aos="fade-left" data-aos-delay="400" class="theme-toggle">
+        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" data-aos="fade-up" data-aos-duration="1000">
+  <div class="hero-content">
+    <div class="hero-badge" data-aos="fade-up" data-aos-delay="100">
+      <span class="badge-dot"></span>
+      For ADBU Students
+    </div>
+    <h1 data-aos="fade-up" data-aos-delay="200">Buy, Sell & Exchange Academic Materials</h1>
+    <p data-aos="fade-up" data-aos-delay="400">Connect with Assam Don Bosco University students. Save money on textbooks, study guides, notes, and academic resources.</p>
+    <div class="hero-buttons" data-aos="fade-up" data-aos-delay="600">
+      <a href="/register" class="cta-button primary">
+        Get Started
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+      <a href="#features" class="cta-button secondary">
+        Learn More
+      </a>
+    </div>
+    <div class="hero-stats" data-aos="fade-up" data-aos-delay="800">
+      <div class="stat">
+        <span class="stat-number">500+</span>
+        <span class="stat-label">Books Listed</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-number">200+</span>
+        <span class="stat-label">Active Students</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-number">50+</span>
+        <span class="stat-label">Subjects</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">
+    <div class="floating-card card-1">
+      <span class="card-icon">📚</span>
+      <span>Textbooks</span>
+    </div>
+    <div class="floating-card card-2">
+      <span class="card-icon">📝</span>
+      <span>Notes</span>
+    </div>
+    <div class="floating-card card-3">
+      <span class="card-icon">🔄</span>
+      <span>Exchange</span>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features-section" data-aos="fade-up">
+  <div class="container">
+    <div class="section-header">
+      <h2>Why Choose ADBU Books?</h2>
+      <p>The safest and easiest way to buy, sell, or exchange academic materials with your university peers.</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-icon blue">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <h3>ADBU Community</h3>
+        <p>Connect with ADBU students and learners. Buy and sell academic materials within your university community.</p>
+      </div>
+
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-icon green">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <h3>Safe & Secure</h3>
+        <p>Deal with verified ADBU students. All transactions are transparent and secure within the campus.</p>
+      </div>
+
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-icon purple">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <h3>Save Money</h3>
+        <p>Get academic materials at great prices. Sell resources you no longer need and recover costs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works" data-aos="fade-up">
+  <div class="container">
+    <div class="section-header">
+      <h2>How It Works</h2>
+      <p>Get started in three simple steps</p>
+    </div>
+    
+    <div class="steps-grid">
+      <div class="step-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="step-number">1</div>
+        <h3>Sign Up</h3>
+        <p>Create your account with your university email</p>
+      </div>
+      
+      <div class="step-connector" data-aos="fade-up" data-aos-delay="200">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </div>
+      
+      <div class="step-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="step-number">2</div>
+        <h3>Browse or List</h3>
+        <p>Find materials you need or list resources you want to sell</p>
+      </div>
+      
+      <div class="step-connector" data-aos="fade-up" data-aos-delay="300">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </div>
+      
+      <div class="step-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="step-number">3</div>
+        <h3>Connect & Exchange</h3>
+        <p>Connect with sellers and complete your transaction</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Books Section - Shows all available books -->
+<section id="booksSection" class="books-section" style="display:none;">
+  <div class="container">
+    <h2 data-aos="fade-up">Available Books</h2>
+    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Browse academic materials from fellow ADBU students</p>
+    
+    <div class="filters" data-aos="fade-up" data-aos-delay="200">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="sell">For Sale</button>
+      <button class="filter-btn" data-filter="exchange">For Exchange</button>
+    </div>
+
+    <div id="booksContainer" class="grid"></div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section" data-aos="fade-up">
+  <div class="container">
+    <div class="cta-card">
+      <div class="cta-content">
+        <h2>Ready to Start Saving?</h2>
+        <p>Join ADBU students buying and selling academic materials on ADBU Books</p>
+      </div>
+      <div class="cta-actions">
+        <a href="/register" class="cta-button white">
+          Create Free Account
+        </a>
+        <a href="/login" class="cta-button outline">
+          Sign In
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Modal -->
+<div id="contactModal" class="modal">
+  <div class="modal-content" data-aos="zoom-in">
+    <span class="close-modal">&times;</span>
+    <h3>Contact Seller</h3>
+    <div id="contactInfo"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <img src="images/logo1.png" alt="ADBU Books Logo" class="logo-img" style="height: 32px; width: auto;">
+          <span>ADBU Books</span>
+        </div>
+        <p>A peer-to-peer book exchange platform for Assam Don Bosco University students.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="/">Home</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>support@adbubooks.ac.in</p>
+        <p>Assam Don Bosco University</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 ADBU Books. An Assam Don Bosco University academic materials exchange platform.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/theme.js"></script>
+<script src="js/books.js"></script>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+AOS.init({
+  duration: 800,
+  once: true,
+  offset: 100,
+  easing: 'ease-out-cubic'
+})
+
+// Check session on page load
+async function checkSession() {
+  try {
+    const response = await fetch("/api/session")
+    const data = await response.json()
+    
+    const loginLink = document.getElementById("loginLink")
+    const registerLink = document.getElementById("registerLink")
+    const dashboardLink = document.getElementById("dashboardLink")
+    const addBookLink = document.getElementById("addBookLink")
+    const logoutLink = document.getElementById("logoutLink")
+    const booksSection = document.getElementById("booksSection")
+    
+    if (data.isLoggedIn) {
+      // Logged in: hide login/register, show dashboard/addbook/logout
+      loginLink.style.display = "none"
+      registerLink.style.display = "none"
+      dashboardLink.style.display = "inline-flex"
+      addBookLink.style.display = "inline-flex"
+      logoutLink.style.display = "inline-flex"
+      // Show books section
+      booksSection.style.display = "block"
+    } else {
+      // Not logged in: show login/register, hide dashboard/addbook/logout
+      loginLink.style.display = "inline-flex"
+      registerLink.style.display = "inline-flex"
+      dashboardLink.style.display = "none"
+      addBookLink.style.display = "none"
+      logoutLink.style.display = "none"
+      // Still show books for public viewing
+      booksSection.style.display = "block"
+    }
+  } catch (err) {
+    console.error("Session check error:", err)
+    // Show books section even on error
+    document.getElementById("booksSection").style.display = "block"
+  }
+}
+
+// Handle logout
+document.getElementById("logoutLink").addEventListener("click", async (e) => {
+  e.preventDefault()
+  try {
+    await fetch("/api/auth/logout", { method: "GET" })
+    localStorage.removeItem("userId")
+    window.location.href = "/index.html"
+  } catch (err) {
+    console.error(err)
+  }
+})
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach((btn, index) => {
+  btn.setAttribute('data-aos', 'fade-up')
+  btn.setAttribute('data-aos-delay', (index * 50))
+  
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'))
+    btn.classList.add('active')
+    const filter = btn.dataset.filter
+    filterBooks(filter)
+  })
+})
+
+function filterBooks(filter) {
+  const cards = document.querySelectorAll('.book-card')
+  cards.forEach(card => {
+    if (filter === 'all') {
+      card.style.display = 'block'
+      card.style.animation = 'fadeInUp 0.5s ease'
+    } else {
+      const type = card.dataset.type
+      if (type === filter) {
+        card.style.display = 'block'
+        card.style.animation = 'fadeInUp 0.5s ease'
+      } else {
+        card.style.display = 'none'
+      }
+    }
+  })
+}
+
+// Modal functionality
+const modal = document.getElementById("contactModal")
+const closeModal = document.querySelector(".close-modal")
+
+closeModal.onclick = () => {
+  modal.style.opacity = '0'
+  setTimeout(() => modal.style.display = "none", 300)
+}
+
+window.onclick = (e) => {
+  if (e.target === modal) {
+    modal.style.opacity = '0'
+    setTimeout(() => modal.style.display = "none", 300)
+  }
+}
+
+window.showContact = (email, phone) => {
+  const info = document.getElementById("contactInfo")
+  info.innerHTML = `
+    <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
+    ${phone ? `<p><strong>Phone:</strong> ${phone}</p>` : ''}
+    <p class="contact-note">Contact the seller to arrange the purchase or exchange. Login to contact sellers!</p>
+  `
+  modal.style.display = "block"
+  modal.style.opacity = '1'
+}
+
+// Initialize - check session and load books
+checkSession()
+</script>
+
+</body>
+
+</html>
+
