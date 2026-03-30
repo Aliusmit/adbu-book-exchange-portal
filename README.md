@@ -62,22 +62,7 @@ OR import `database.sql` using MySQL Workbench / phpMyAdmin
 
 ---
 
-### 4. Configure Environment Variables
-
-* Copy `.env.example` → `.env`
-* Update database credentials:
-
-```env
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_password
-DB_NAME=adbubooks
-SESSION_SECRET=your_secret_key
-```
-
----
-
-### 5. Run Application
+### 4. Run Application
 
 ```bash
 npm start
@@ -85,7 +70,7 @@ npm start
 
 ---
 
-### 6. Open in Browser
+### 5. Open in Browser
 
 ```
 http://localhost:3000
