@@ -80,7 +80,7 @@ http://localhost:3000
 
 ## 🎥 Video Demo
 
-👉 Watch Demo: 
+👉 Watch Demo: https://youtu.be/7H5_dcawK1c
 
 ---
 
